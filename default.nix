@@ -46,7 +46,6 @@
   slim-kitten = pkgs.callPackage ./pkgs/slim-kitten { };
   pick-window = pkgs.callPackage ./pkgs/pick-window { };
   copy = pkgs.callPackage ./pkgs/copy { };
-  sops-render = pkgs.callPackage ./pkgs/sops-render { };
   rbw = pkgs.callPackage ./pkgs/rbw { };
   xopen = pkgs.callPackage ./pkgs/xopen { };
   tgdl = pkgs.callPackage ./pkgs/tgdl { };
