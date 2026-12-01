@@ -137,6 +137,37 @@ def no_builder_for_target(stderr: str) -> bool:
     return "is required to build" in stderr and "but I am a" in stderr
 
 
+def materialize_flake_source(flake_root: Path) -> None:
+    """Copy the working tree into the Nix store before nix-update evaluates it.
+
+    With lazy trees (default since Nix 2.35) `nix flake metadata` only computes
+    the store path of the flake source, it does not copy the tree there.
+    nix-update uses that path for `nix-instantiate`, which then fails with:
+
+        error: opening file "/nix/store/...-source": No such file or directory
+
+    (Mic92/nix-update#707). `nix flake prefetch` is the cheap command that
+    actually performs the copy; it does not touch flake.lock.
+    """
+    result = run_cmd(
+        ["nix", "flake", "prefetch", "--json", "--no-write-lock-file", str(flake_root)],
+        check=False,
+    )
+    if result.returncode != 0:
+        # Not fatal: nix-update reports the real error if this matters.
+        print(f"  Warning: could not prefetch flake source: {result.stderr.strip()}")
+
+
+# nix-update edits default.nix and re-evaluates afterwards, which produces a
+# new (again unmaterialized) flake source path; retry a few times.
+MAX_UPDATER_ATTEMPTS = 3
+
+
+def missing_flake_source(stderr: str) -> bool:
+    """Whether nix-update failed on a lazily-computed flake source path."""
+    return "No such file or directory" in stderr and "-source" in stderr
+
+
 def run_nix_update(
     pkg: Package,
     flake_root: Path,
@@ -178,7 +209,17 @@ def run_nix_update(
         print("  (dry-run, skipping)")
         return True
 
-    result = run_cmd(cmd, cwd=flake_root, check=False)
+    for attempt in range(1, MAX_UPDATER_ATTEMPTS + 1):
+        materialize_flake_source(flake_root)
+        result = run_cmd(cmd, cwd=flake_root, check=False)
+        if result.returncode == 0 or not missing_flake_source(result.stderr):
+            break
+        if attempt == MAX_UPDATER_ATTEMPTS:
+            break
+        print(
+            "  Retrying: flake source path was not in the store "
+            f"(attempt {attempt}/{MAX_UPDATER_ATTEMPTS})"
+        )
 
     if result.returncode != 0:
         if target != current and no_builder_for_target(result.stderr):

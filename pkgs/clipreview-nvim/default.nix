@@ -12,8 +12,8 @@ vimUtils.buildVimPlugin {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "clipreview.nvim";
-    rev = "f55b0fe250587cfcfe3ddb5f7ac03fd10ae2d603";
-    hash = "sha256-/MoXU10o9fSxLb4AX4/KWveWT3sr9TCGdaGZysqeF6w=";
+    rev = "f154fd42f90b769410928c8e35060247a58cd849";
+    hash = "sha256-496elNUNMLu2+0Q1PbXGuh+goFka3ROZSxcCUbWfoFc=";
   };
 
   # `require("clipreview")` must work with only this plugin on the runtimepath.
