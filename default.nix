@@ -13,6 +13,7 @@
   translate = pkgs.callPackage ./pkgs/translate { };
   foxtrot = pkgs.callPackage ./pkgs/foxtrot { };
   flatnvim = pkgs.callPackage ./pkgs/flatnvim { };
+  clipreview-nvim = pkgs.callPackage ./pkgs/clipreview-nvim { };
   herdr-reviewr = pkgs.callPackage ./pkgs/herdr-reviewr { };
   herdr-plugin-sesh = pkgs.callPackage ./pkgs/herdr-plugin-sesh { };
   keywrap = pkgs.callPackage ./pkgs/keywrap { };
