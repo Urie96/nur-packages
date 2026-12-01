@@ -13,6 +13,8 @@
   translate = pkgs.callPackage ./pkgs/translate { };
   foxtrot = pkgs.callPackage ./pkgs/foxtrot { };
   flatnvim = pkgs.callPackage ./pkgs/flatnvim { };
+  clipreview-nvim = pkgs.callPackage ./pkgs/clipreview-nvim { };
+  courier-nvim = pkgs.callPackage ./pkgs/courier-nvim { };
   herdr-reviewr = pkgs.callPackage ./pkgs/herdr-reviewr { };
   herdr-plugin-sesh = pkgs.callPackage ./pkgs/herdr-plugin-sesh { };
   keywrap = pkgs.callPackage ./pkgs/keywrap { };
@@ -46,7 +48,6 @@
   slim-kitten = pkgs.callPackage ./pkgs/slim-kitten { };
   pick-window = pkgs.callPackage ./pkgs/pick-window { };
   copy = pkgs.callPackage ./pkgs/copy { };
-  sops-render = pkgs.callPackage ./pkgs/sops-render { };
   rbw = pkgs.callPackage ./pkgs/rbw { };
   xopen = pkgs.callPackage ./pkgs/xopen { };
   tgdl = pkgs.callPackage ./pkgs/tgdl { };
