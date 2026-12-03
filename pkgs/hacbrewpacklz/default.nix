@@ -13,11 +13,17 @@ buildDotnetModule rec {
     owner = "ismaellozanoperezserrano";
     repo = "hacbrewpacklz";
     tag = "v${version}";
-    hash = "sha256-j2tZ27hAQMEnWAaRogS8Wz0e6v6byduRNyWrjDOglP8=";
+    hash = "sha256-MlEm9g9JZmfchHTxzdWeozUKvLGOJC06niUcb9AP7qo=";
   };
 
   projectFile = "hacbrewpacklz.csproj";
   # 项目没有 PackageReference，不需要 NuGet 锁文件。
+  #
+  # 注意：buildDotnetModule 只在 `nugetDeps == null` 或 `nugetDeps` 是路径时才
+  # 生成 `passthru.fetch-deps`；这里给的是列表，所以没有这个属性。nix-update
+  # 只看「有没有 nugetDeps 属性」，有就去构建 `fetch-deps` 更新依赖，于是报
+  # `error: attribute 'fetch-deps' missing`。这里本来就没有依赖要更新，所以用
+  # ./nix-update-args 传 `--src-only` 让 nix-update 跳过依赖这一步。
   nugetDeps = [ ];
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
