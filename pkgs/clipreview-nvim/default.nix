@@ -7,12 +7,12 @@
 }:
 vimUtils.buildVimPlugin {
   pname = "clipreview-nvim";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "clipreview.nvim";
-    rev = "f154fd42f90b769410928c8e35060247a58cd849";
+    rev = "796825052b3a08b999c9ead20c5cb22c22c39665";
     hash = "sha256-496elNUNMLu2+0Q1PbXGuh+goFka3ROZSxcCUbWfoFc=";
   };
 
