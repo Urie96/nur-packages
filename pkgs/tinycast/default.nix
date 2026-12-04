@@ -7,7 +7,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tinycast";
-  version = "0.17.0";
+  version = "0.19.1";
 
   # 上游 release 里有两个 dmg：Tinycast-<ver>.dmg 是 arm64-only 的（小一半），
   # Tinycast-Universal-<ver>.dmg 才是给 Intel 的，这里跟 raycast 一样只打 arm64。
