@@ -1,21 +1,24 @@
 {
-  python3,
+  buildGoModule,
+  fetchFromGitHub,
 }:
-python3.pkgs.buildPythonApplication {
+buildGoModule rec {
   pname = "slim-kitten";
-  version = "0.1.0";
+  version = "0-unstable-2026-12-05";
 
-  src = ./.;
-  pyproject = false;
+  src = fetchFromGitHub {
+    owner = "Urie96";
+    repo = pname;
+    rev = "80779e3f01e8dda6ad21f1b5892c0f948ee59aca";
+    sha256 = "sha256-x3yf5vhbtKE79+Vlxwbk6tD/iFbGwBEICf/yoEimEqY=";
+  };
 
-  dontWrapPythonPrograms = true;
+  vendorHash = null;
 
-  installPhase = ''
-    runHook preInstall
+  ldflags = [
+    "-s"
+    "-w"
+  ];
 
-    mkdir -p $out/bin
-    install -m 755 slim-kitten $out/bin/slim-kitten
-
-    runHook postInstall
-  '';
+  meta.mainProgram = "slim-kitten";
 }
