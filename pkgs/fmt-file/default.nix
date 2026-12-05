@@ -1,31 +1,32 @@
 {
   lib,
-  python3,
+  buildGoModule,
+  fetchFromGitHub,
 }:
-python3.pkgs.buildPythonApplication rec {
+buildGoModule {
   pname = "fmt-file";
-  version = "0.1.0";
+  version = "0-unstable-2026-12-05";
 
-  src = ./.;
-  pyproject = false;
+  src = fetchFromGitHub {
+    owner = "Urie96";
+    repo = "fmt-file";
+    rev = "d96d29109d0f3a12f6ad61a36e07a3aeaccd9727";
+    hash = "sha256-e2Fy5ixNx5X9hm8BjddArlATPSDVB6G5F2ip2oZl1tA=";
+  };
 
-  # 纯标准库、无 python 依赖，关掉 buildPythonApplication 默认的
-  # wrapPythonPrograms 包装，避免产物里多一层 bash wrapper。
-  dontWrapPythonPrograms = true;
+  # 纯标准库、无第三方依赖，不需要 go.sum / vendor。
+  vendorHash = null;
 
-  # 源码是单文件标准库脚本，直接安装即可。
-  # shebang 由 fixup 阶段 patch 到 store 里的 python3。
+  # 关掉 cgo，产出完全静态的单文件二进制（nixpkgs 的 go 默认 CGO_ENABLED=1）。
+  env.CGO_ENABLED = 0;
+
+  ldflags = [
+    "-s"
+    "-w"
+  ];
+
   # 各个格式化器（nixfmt/shfmt/ruff/biome/prettierd/...）不是打包依赖，
   # 运行时从 PATH 查找。
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-    install -m 755 fmt-file $out/bin/fmt-file
-
-    runHook postInstall
-  '';
-
   meta = {
     description = "统一的代码格式化入口（按语言分发到 nixfmt/shfmt/ruff/biome/prettierd 等，并支持 Markdown 内嵌代码块）";
     mainProgram = "fmt-file";
