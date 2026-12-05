@@ -25,7 +25,6 @@
   hackbook = pkgs.callPackage ./pkgs/hackbook { };
   find-project-root = pkgs.callPackage ./pkgs/find-project-root { };
   fmt-file = pkgs.callPackage ./pkgs/fmt-file { };
-  sso = pkgs.callPackage ./pkgs/sso { };
   love-yue = pkgs.callPackage ./pkgs/love-yue { };
   apprise-server = pkgs.callPackage ./pkgs/apprise-server { };
   mac-ocr = pkgs.callPackage ./pkgs/mac-ocr { };
