@@ -9,7 +9,7 @@ buildGoModule rec {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = pname;
-    rev = "80779e3f01e8dda6ad21f1b5892c0f948ee59aca";
+    rev = "22aab590dbf988b2a6ee2ccc459d0daaab7f4b64";
     sha256 = "sha256-x3yf5vhbtKE79+Vlxwbk6tD/iFbGwBEICf/yoEimEqY=";
   };
 

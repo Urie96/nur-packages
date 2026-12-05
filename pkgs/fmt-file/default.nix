@@ -10,7 +10,7 @@ buildGoModule {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "fmt-file";
-    rev = "d96d29109d0f3a12f6ad61a36e07a3aeaccd9727";
+    rev = "6f8978333413bd16e10d709ff6f565b64286d429";
     hash = "sha256-e2Fy5ixNx5X9hm8BjddArlATPSDVB6G5F2ip2oZl1tA=";
   };
 
