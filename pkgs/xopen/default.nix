@@ -1,21 +1,30 @@
 {
-  python3,
+  lib,
+  buildGoModule,
+  fetchFromGitHub,
 }:
-python3.pkgs.buildPythonApplication {
+buildGoModule {
   pname = "xopen";
-  version = "0.1.0";
+  version = "0-unstable-2026-12-05";
 
-  src = ./.;
-  pyproject = false;
+  src = fetchFromGitHub {
+    owner = "Urie96";
+    repo = "xopen";
+    rev = "3f86c29a04af002a734f9965a5f8431a2ed3ca2f";
+    hash = "sha256-gxcj0y8EUaaHz3s5Ben10nmQ23qzVUy7JstLhMXmES8=";
+  };
 
-  dontWrapPythonPrograms = true;
+  # 无第三方依赖，不需要 vendorHash 与 go.sum。
+  vendorHash = null;
 
-  installPhase = ''
-    runHook preInstall
+  ldflags = [
+    "-s"
+    "-w"
+  ];
 
-    mkdir -p $out/bin
-    install -m 755 xopen.py $out/bin/xopen
-
-    runHook postInstall
-  '';
+  meta = {
+    description = "按类型分派的 open/xdg-open wrapper，SSH 会话里走 kitty remote";
+    mainProgram = "xopen";
+    platforms = lib.platforms.unix;
+  };
 }

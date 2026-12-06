@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
     homepage = "https://github.com/lzyor/kosync";
     license = licenses.mit;
     maintainers = [ ];
-    platforms = platforms.unix;
+    platforms = [ "x86-64_linux" ];
     mainProgram = "kosync";
   };
 }
