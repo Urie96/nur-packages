@@ -48,6 +48,6 @@ rustPlatform.buildRustPackage rec {
 
   meta = {
     mainProgram = "hackbook-server";
-    platforms = [ "x86-64_linux" ];
+    platforms = [ "x86_64-linux" ];
   };
 }
