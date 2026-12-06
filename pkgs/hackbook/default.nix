@@ -37,8 +37,6 @@ rustPlatform.buildRustPackage rec {
 
   inherit web;
 
-  meta.mainProgram = "hackbook-server";
-
   postInstall = ''
     mkdir -p $out/share
     cp -r $web $out/share/public
@@ -48,4 +46,8 @@ rustPlatform.buildRustPackage rec {
     inherit web;
   };
 
+  meta = {
+    mainProgram = "hackbook-server";
+    platforms = [ "x86-64_linux" ];
+  };
 }
