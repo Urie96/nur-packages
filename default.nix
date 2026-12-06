@@ -11,7 +11,6 @@
 
   ncmdump = pkgs.callPackage ./pkgs/ncmdump { };
   translate = pkgs.callPackage ./pkgs/translate { };
-  foxtrot = pkgs.callPackage ./pkgs/foxtrot { };
   flatnvim = pkgs.callPackage ./pkgs/flatnvim { };
   clipreview-nvim = pkgs.callPackage ./pkgs/clipreview-nvim { };
   courier-nvim = pkgs.callPackage ./pkgs/courier-nvim { };
@@ -25,7 +24,6 @@
   hackbook = pkgs.callPackage ./pkgs/hackbook { };
   find-project-root = pkgs.callPackage ./pkgs/find-project-root { };
   fmt-file = pkgs.callPackage ./pkgs/fmt-file { };
-  sso = pkgs.callPackage ./pkgs/sso { };
   love-yue = pkgs.callPackage ./pkgs/love-yue { };
   apprise-server = pkgs.callPackage ./pkgs/apprise-server { };
   mac-ocr = pkgs.callPackage ./pkgs/mac-ocr { };

@@ -1,28 +1,23 @@
 {
   lib,
-  python3,
+  rustPlatform,
 }:
-python3.pkgs.buildPythonApplication rec {
+rustPlatform.buildRustPackage {
   pname = "find-project-root";
   version = "0.1.0";
 
-  src = ./.;
-  pyproject = false;
+  # Keep target/ and other build leftovers out of the store.
+  src = lib.fileset.toSource {
+    root = ./.;
+    fileset = lib.fileset.unions [
+      ./Cargo.toml
+      ./Cargo.lock
+      ./src
+    ];
+  };
 
-  # 纯标准库、无 python 依赖，关掉 buildPythonApplication 默认的
-  # wrapPythonPrograms 包装，避免产物里多一层 bash wrapper。
-  dontWrapPythonPrograms = true;
-
-  # 源码是单文件标准库脚本，直接安装即可。
-  # shebang 由 fixup 阶段 patch 到 store 里的 python3。
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin
-    install -m 755 find-project-root $out/bin/find-project-root
-
-    runHook postInstall
-  '';
+  # No dependencies, but the lock file keeps builds reproducible.
+  cargoLock.lockFile = ./Cargo.lock;
 
   meta = {
     description = "向上查找项目根目录（.git/Cargo.toml/go.mod/package.json 等标记）";

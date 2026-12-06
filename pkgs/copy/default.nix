@@ -1,21 +1,33 @@
 {
-  python3,
+  lib,
+  buildGoModule,
 }:
-python3.pkgs.buildPythonApplication {
+buildGoModule {
   pname = "copy";
-  version = "0.1.0";
+  version = "0.2.0";
 
-  src = ./.;
-  pyproject = false;
+  src = lib.fileset.toSource {
+    root = ./.;
+    fileset = lib.fileset.unions [
+      ./go.mod
+      ./main.go
+    ];
+  };
 
-  dontWrapPythonPrograms = true;
+  # 纯标准库,无第三方依赖,不需要 go.sum / vendor。
+  vendorHash = null;
 
-  installPhase = ''
-    runHook preInstall
+  # 关闭 cgo,产出静态单文件二进制。
+  env.CGO_ENABLED = 0;
 
-    mkdir -p $out/bin
-    install -m 755 copy $out/bin/copy
+  ldflags = [
+    "-s"
+    "-w"
+  ];
 
-    runHook postInstall
-  '';
+  meta = {
+    description = "把 stdin 的内容复制到剪切板（SSH 下走 OSC 52，本地调用 pbcopy/wl-copy/xclip/xsel）";
+    mainProgram = "copy";
+    platforms = lib.platforms.unix;
+  };
 }
