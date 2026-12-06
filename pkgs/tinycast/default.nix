@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # Tinycast-Universal-<ver>.dmg 才是给 Intel 的，这里跟 raycast 一样只打 arm64。
   src = fetchurl {
     url = "https://github.com/abue-ammar/tinycast/releases/download/v${finalAttrs.version}/Tinycast-${finalAttrs.version}.dmg";
-    hash = "sha256-1OCyM1cGxUF6Se+P+ZOPBkYNAfDLzLIISBT2kH23TTE=";
+    hash = "sha256-UPfCrr9pT4EoNcH102XHukv4NGYSFOa43KRpi+TmLcw=";
   };
 
   nativeBuildInputs = [
