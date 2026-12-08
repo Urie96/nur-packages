@@ -25,14 +25,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "music-tag-web";
-    rev = "15762b62414fc43e68c29b79c0a872b87db70055";
-    hash = "sha256-k+9S4JKr5y/IRkANC/AxWXWpSFFVDl6sLs4Z1L0z/E0=";
+    rev = "ebf4552cadc260580690ac9ee7f57d4a1fdbbf2d";
+    hash = "sha256-ZessVs0GCGcUeTGFW1QMUFYJxbAQ0TqB204NOTeQmoc=";
   };
 
   cargoRoot = "rust";
   # cargoRoot 只影响 vendor/lockfile 查找，构建和检查阶段要另外 cd 进去。
   buildAndTestSubdir = finalAttrs.cargoRoot;
-  cargoHash = "sha256-tgF/CZ2H6XuHH3edEsoK1diaBRug3C1U6jUn+7khVqA=";
+  cargoHash = "sha256-f1L5hpCq3QgJijz0RaXEqkwTt1/Zj0Un6Cw1+Fus6Js=";
 
   # 前端：pnpm workspace 在 web/ 子目录，依赖用固定的 store 离线安装。
   pnpmRoot = "web";
