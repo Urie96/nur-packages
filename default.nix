@@ -2,6 +2,9 @@
   pkgs ? import <nixpkgs> { },
 }:
 
+let
+  hackbook-web = pkgs.callPackage ./pkgs/hackbook-web { };
+in
 {
   updater = pkgs.callPackage ./pkgs/updater { };
 
@@ -21,7 +24,9 @@
   preview = pkgs.callPackage ./pkgs/preview { };
   NeteaseCloudMusicApi = pkgs.callPackage ./pkgs/NeteaseCloudMusicApi { };
   tencent-cloud-update-ssl = pkgs.callPackage ./pkgs/tencent-cloud-update-ssl { };
-  hackbook = pkgs.callPackage ./pkgs/hackbook { };
+  hackbook-web = hackbook-web;
+  hackbook = pkgs.callPackage ./pkgs/hackbook { web = hackbook-web; };
+  music-tag-web = pkgs.callPackage ./pkgs/music-tag-web { };
   find-project-root = pkgs.callPackage ./pkgs/find-project-root { };
   fmt-file = pkgs.callPackage ./pkgs/fmt-file { };
   love-yue = pkgs.callPackage ./pkgs/love-yue { };
