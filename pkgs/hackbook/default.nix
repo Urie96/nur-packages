@@ -1,40 +1,25 @@
 {
-  buildNpmPackage,
   rustPlatform,
   sqlite,
   fetchFromGitHub,
+  # Frontend bundle, updated independently (see ../hackbook-web).
+  web,
 }:
-let
-  web = buildNpmPackage rec {
-    pname = "hackbook-web";
-    version = "0.1.0";
-    src = fetchFromGitHub {
-      owner = "Urie96";
-      repo = "hackbook-web";
-      rev = version;
-      sha256 = "sha256-AiHmAVLe3H/GQp83sxi/RrOlJrs3O4pei8VsfOqEF8g=";
-    };
-    npmDepsHash = "sha256-PqIC3wWAgZQXXncPjn20mxCvuANChNnP7CcTDPC7E28=";
-    dontNpmInstall = true;
-    installPhase = ''
-      mv ./dist $out
-    '';
-  };
-in
 
 rustPlatform.buildRustPackage rec {
   pname = "hackbook-server";
-  version = "0.1.0";
+  version = "0.1.0-unstable-2026-03-18";
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "hackbook-rust";
-    rev = version;
+    rev = "623e120d0ad1533a634e0e3f7247071642c8eb4a";
     sha256 = "sha256-z12pkg+KphcsGdQ3pyyJexnSzrzNxErYxz5EFbJ9aJM=";
   };
   cargoHash = "sha256-n48Zo+rjgf6GSF1RYC7nrDVAq8rNE+cKkbN09CeyiQI=";
 
   buildInputs = [ sqlite ];
 
+  # Exposed to the builder as `$web` (derivation attributes become env vars).
   inherit web;
 
   postInstall = ''
