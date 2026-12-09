@@ -25,8 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "music-tag-web";
-    rev = "42edd0f3bb2263c7885933897606ec4016d582cb";
-    hash = "sha256-g1PhXkdHtVMbckMWGD66CAivYN+2+RGYJpQW2TEaFOQ=";
+    rev = "d5f1c6858e9926648d8393316d6ec9a3d6c26bd2";
+    hash = "sha256-rSm+ih/aihNnVDXsKkE6aaCsDaF/RSRQUpPt/JfEU2Y=";
   };
 
   cargoRoot = "rust";
