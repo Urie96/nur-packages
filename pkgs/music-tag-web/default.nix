@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "music-tag-web";
   # 上游没有 tag/release，nix-update --version=branch 生成的版本号就是
   # 0-unstable-<commit 日期>，这里跟它保持一致（否则每次更新都会把前缀冲掉）。
-  version = "0-unstable-2026-12-08";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "Urie96";
