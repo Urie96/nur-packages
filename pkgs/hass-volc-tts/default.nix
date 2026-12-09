@@ -1,12 +1,11 @@
 {
   buildHomeAssistantComponent,
+  home-assistant,
   fetchFromGitHub,
-  websockets,
-  propcache,
 }:
 buildHomeAssistantComponent rec {
   owner = "urie96";
-  version = "0.0.1";
+  version = "0-unstable-2025-12-07";
   domain = "volc_tts";
 
   src = fetchFromGitHub {
@@ -17,7 +16,7 @@ buildHomeAssistantComponent rec {
   };
 
   dependencies = [
-    websockets
-    propcache
+    home-assistant.python3Packages.websockets
+    home-assistant.python3Packages.propcache
   ];
 }
