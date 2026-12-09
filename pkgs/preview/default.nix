@@ -4,13 +4,13 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "preview";
-  version = "0-unstable-2026-11-11";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "preview-bin.yazi";
-    rev = "73608b36db52b4015afe938fb0d7960ca193f429";
-    sha256 = "sha256-0indxiSovq2/Sx8M01ExoiZywyReWn3doI7/8rYMNOs=";
+    rev = "4f1ff26fdafc9d3e0d9a0be18f45be7203f5f792";
+    sha256 = "sha256-f2upaJAV6DYG7Q4cgr5sti6oNC5EoZw4wriDDLTnsUA=";
   };
 
   cargoRoot = "preview";
