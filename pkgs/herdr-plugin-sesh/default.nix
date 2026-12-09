@@ -5,16 +5,16 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "herdr-plugin-sesh";
-  version = "0.18.0";
+  version = "0.18.1";
 
   src = fetchFromGitHub {
     owner = "fullerzz";
     repo = "herdr-plugin-sesh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-68wwYtCduCZ5Lctlhh3PeVy3m30fEcNDk5rnCc7i3Vk=";
+    hash = "sha256-0fSNmLYgCZJrEjDR3qqOnffNS+4sjs7qZVx8yW33xoM=";
   };
 
-  vendorHash = "sha256-+Ac65TffM1565e/enlnaoIrOBfWsLdJ98/MFwdm9JaU=";
+  vendorHash = "sha256-jBA/rB8XGf9kAIAp2omTT42E8IiYm0OUp2BVZetiPWs=";
 
   # Only cmd/herdr-sesh is a main package; the repo also holds tool directives
   # (`tool golang.org/x/perf/cmd/benchstat`) that must not be installed.
