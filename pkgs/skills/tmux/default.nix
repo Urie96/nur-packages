@@ -32,4 +32,8 @@ let
     ];
   };
 in
-mkSkill ./skill scripts
+mkSkill {
+  name = "tmux";
+  src = ./skill;
+  scripts = scripts;
+}

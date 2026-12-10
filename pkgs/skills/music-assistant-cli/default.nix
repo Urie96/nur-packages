@@ -18,4 +18,8 @@ let
     dependencies = [ ];
   };
 in
-mkSkill ./skill app
+mkSkill {
+  name = "music-assistant-cli";
+  src = ./skill;
+  scripts = app;
+}

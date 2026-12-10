@@ -19,4 +19,8 @@ let
     dependencies = [ ];
   };
 in
-mkSkill ./skill app
+mkSkill {
+  name = "context7-cli";
+  src = ./skill;
+  scripts = app;
+}
