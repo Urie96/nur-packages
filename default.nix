@@ -35,6 +35,7 @@ in
   hackbook-web = hackbook-web;
   hackbook = pkgs.callPackage ./pkgs/hackbook { web = hackbook-web; };
   music-tag-web = pkgs.callPackage ./pkgs/music-tag-web { };
+  yt-dlp-web-ui = pkgs.callPackage ./pkgs/yt-dlp-web-ui { };
   find-project-root = pkgs.callPackage ./pkgs/find-project-root { };
   fmt-file = pkgs.callPackage ./pkgs/fmt-file { };
   love-yue = pkgs.callPackage ./pkgs/love-yue { };
@@ -50,6 +51,7 @@ in
   ownfoil = pkgs.callPackage ./pkgs/ownfoil { };
   fira-code-italic = pkgs.callPackage ./pkgs/fira-code-italic { };
   fira-mono-italic = pkgs.callPackage ./pkgs/fira-mono-italic { };
+  obscura = pkgs.callPackage ./pkgs/obscura { };
 
   pi-server = pkgs.callPackage ./pkgs/pi-server { };
   xiaozhi-server-rs = pkgs.callPackage ./pkgs/xiaozhi-server-rs { };
