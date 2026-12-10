@@ -50,6 +50,7 @@ in
   ownfoil = pkgs.callPackage ./pkgs/ownfoil { };
   fira-code-italic = pkgs.callPackage ./pkgs/fira-code-italic { };
   fira-mono-italic = pkgs.callPackage ./pkgs/fira-mono-italic { };
+  obscura = pkgs.callPackage ./pkgs/obscura { };
 
   pi-server = pkgs.callPackage ./pkgs/pi-server { };
   xiaozhi-server-rs = pkgs.callPackage ./pkgs/xiaozhi-server-rs { };
