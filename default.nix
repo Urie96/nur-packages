@@ -3,12 +3,15 @@
 }:
 
 let
+  sources = import ./sources/sources.nix { inherit pkgs; };
+
   hackbook-web = pkgs.callPackage ./pkgs/hackbook-web { };
 in
 {
   updater = pkgs.callPackage ./pkgs/updater { };
+  nivv = pkgs.callPackage ./pkgs/nivv { inherit sources; };
 
-  skills = import ./pkgs/skills { inherit pkgs; };
+  skills = import ./pkgs/skills { inherit pkgs sources; };
   piExtensions = import ./pkgs/piExtensions { inherit pkgs; };
   # HA 本体就是 nixpkgs 的，不改；这里 export 只是为了让 nixos-config 能拿
   # 「和 hass-* 组件同一个 nixpkgs」的那个 HA 实例。要哪些集成

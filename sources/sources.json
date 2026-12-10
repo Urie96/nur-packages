@@ -1,0 +1,22 @@
+{
+  "mattpocock-skills": {
+    "name": "mattpocock-skills",
+    "owner": "mattpocock",
+    "repo": "skills",
+    "rev": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
+    "sha256": "00dc5pjlrd22m4c1djn1bligzixyrmbm8b097zzlrqm53xcxqip3",
+    "type": "tarball",
+    "url": "https://github.com/mattpocock/skills/archive/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e.tar.gz",
+    "version": "0-unstable-2026-12-10"
+  },
+  "nivv": {
+    "name": "nivv",
+    "owner": "Urie96",
+    "repo": "nivv",
+    "rev": "518c77c37ecaca2d1c3fa77775e476313f38240f",
+    "sha256": "0y31vsn2gaj1awlzwslkbfqd8j9x7vvrkgvd1l65ggzhs52bai51",
+    "type": "tarball",
+    "url": "https://github.com/Urie96/nivv/archive/518c77c37ecaca2d1c3fa77775e476313f38240f.tar.gz",
+    "version": "0-unstable-2026-12-10"
+  }
+}

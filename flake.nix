@@ -3,8 +3,6 @@
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
-    # CI/effects 由 home-server 上的 nixbot 执行，和 nixos-config 用同一个 input，
-    # URL 保持一致（连同下面的 follows）才能和 nixos-config 共享 flake.lock 里的节点。
     nixbot.url = "git+https://github.com/Mic92/nixbot?shallow=1&ref=main";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
   };
