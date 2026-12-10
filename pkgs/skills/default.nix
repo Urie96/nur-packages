@@ -3,19 +3,32 @@ let
 
   lib = pkgs.lib;
 
+  # A skill package bundles Agent Skills (https://agentskills.io/specification)
+  # in the same layout `pkgs.agent-browser` ships them:
+  #
+  #   $out/skills/<name>/SKILL.md
+  #   $out/skills/<name>/scripts/…    (optional, symlinked to the CLI's bin)
+  #   $out/skills/<name>/references/… (optional)
+  #
+  # `<package>/skills` is therefore a skills directory (one folder per skill),
+  # so a consumer can point an agent at it without knowing the skill names.
   mkSkill =
-    skillDir: package:
-    let
-      name = if package == null then builtins.baseNameOf (toString skillDir) else lib.getName package;
-
-      linkScripts = lib.optionalString (package != null) ''
-        ln -sfn ${package}/bin $out/scripts
-      '';
-    in
+    {
+      name,
+      src,
+      # package whose `bin/` becomes the skill's `scripts/`, if the skill is
+      # backed by a CLI
+      scripts ? null,
+    }:
     pkgs.runCommand "skill-${name}" { } ''
-      mkdir -p $out
-      cp -r ${skillDir}/. $out/
-      ${linkScripts}
+      mkdir -p $out/skills
+      cp -r ${src} $out/skills/${name}
+      # The store copy is read-only, but the directory has to stay writable
+      # while `scripts` is linked into it.
+      chmod -R u+w $out/skills/${name}
+      ${lib.optionalString (scripts != null) ''
+        ln -s ${scripts}/bin $out/skills/${name}/scripts
+      ''}
     '';
 
   callPackage = path: extra: pkgs.callPackage path (extra // { inherit mkSkill; });
@@ -46,7 +59,10 @@ let
           in
           {
             inherit name;
-            value = mkSkill path null;
+            value = mkSkill {
+              inherit name;
+              src = path;
+            };
           }
         )
         [
@@ -59,11 +75,3 @@ let
   );
 in
 skills
-// {
-  all = pkgs.linkFarm "all-skills" (
-    builtins.map (name: {
-      inherit name;
-      path = skills.${name};
-    }) (builtins.attrNames skills)
-  );
-}
