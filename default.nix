@@ -13,15 +13,9 @@ in
 
   skills = import ./pkgs/skills { inherit pkgs sources; };
   piExtensions = import ./pkgs/piExtensions { inherit pkgs; };
-  # HA 本体就是 nixpkgs 的，不改；这里 export 只是为了让 nixos-config 能拿
-  # 「和 hass-* 组件同一个 nixpkgs」的那个 HA 实例。要哪些集成
-  # （extraComponents/extraPackages）属于部署选择，在 nixos-config 里 override。
+
   inherit (pkgs) home-assistant;
-  # 组件只用 pkgs 里的 buildHomeAssistantComponent / python3Packages：override
-  # 只改 HA 的 extraComponents/extraPackages，不碰 python3Packages，所以运行时
-  # 那个 override 过的 HA 和这里的组件仍然链到同一套 python 包。
-  hass-sonoff-lan = pkgs.callPackage ./pkgs/hass-sonoff-lan { };
-  hass-volc-tts = pkgs.callPackage ./pkgs/hass-volc-tts { };
+  hassComponents = import ./pkgs/hassComponents { inherit pkgs sources; };
 
   ncmdump = pkgs.callPackage ./pkgs/ncmdump { };
   translate = pkgs.callPackage ./pkgs/translate { };

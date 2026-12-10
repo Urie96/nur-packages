@@ -9,7 +9,12 @@
 #   npm / pypi     = "<package>"
 #   image          = "<name>:<tag>"
 #
-# 可选：url / branch / rev / version / wheel / pinned / build_attr。
+# 可选：url / branch / rev / version / wheel / pinned / build_attr / builtin。
+#   builtin = false      # 用 pkgs.fetchzip / pkgs.fetchurl 取源码（FOD，路径能被
+#                       # substituter 供给），而不是 builtins.fetchTarball /
+#                       # builtins.fetchurl（求值期获取，只查本地 store，否则直接
+#                       # 从 url 下载，永远绕开二进制缓存）。代价是求值时要传 pkgs：
+#                       # `import ./sources/sources.nix { inherit pkgs; }`。
 #   build_attr = "包名"  # 依赖哈希（vendorHash / npmDepsHash / cargoHash /
 #                       # mixDepsHash）从哪个包拿：默认 `nix-build <root> -A
 #                       # pkgs.<包名>`，加 --flake 则 `nix build <root>#<包名>`
@@ -21,8 +26,25 @@
 # 用 nix-update 的惯例 `0-unstable-<commit 日期>`（`git` 类型除外，它没有免 clone
 # 的日期来源，仍是分支名 / rev）。sources.nix 不读它，只是给人看。
 
+# Home Assistant 自定义组件（pkgs/hassComponents/）：源码也从这里取，跟 tag /
+# 默认分支。源名字带 hass- 前缀，对应 pkgs/hassComponents/<名字去掉前缀>/。
+# 它们的 pkgs/hassComponents/<名字>/ 下没有 nix-update-args，所以 package-update
+# 不会碰，更新由 sources-update（nivv）负责。
+[hass-sonoff-lan]
+# github_tag 会选到预发布 tag（v3.13.4-rc.1），用 github_release 跟
+# releases/latest（GitHub 不计 prerelease），等于跟稳定的 release tag。
+github_release = "AlexxIT/SonoffLAN"
+url = "https://github.com/<owner>/<repo>/archive/<version>.tar.gz"
+builtin = false
+
+[hass-volc-tts]
+github = "urie96/hass-volcengine-tts"
+builtin = false
+
 [mattpocock-skills]
 github = "mattpocock/skills"
+builtin = false
 
 [nivv]
 github = "Urie96/nivv"
+builtin = false
