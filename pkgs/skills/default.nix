@@ -1,4 +1,4 @@
-{ pkgs, sources }:
+{ pkgs, mattpocock-skills }:
 let
 
   lib = pkgs.lib;
@@ -40,9 +40,11 @@ let
     music-assistant-cli = pycall ./music-assistant-cli { };
     context7-cli = pycall ./context7-cli { };
   }
+  # 从上游 pin 的源码树里切出各个 skill 子目录；那个 pin 由 nix-update 维护
+  # （pkgs/mattpocock-skills）。
   // (
     let
-      mattpocock-skills = sources.mattpocock-skills.outPath;
+      upstream = mattpocock-skills;
     in
 
     builtins.listToAttrs (
@@ -61,12 +63,14 @@ let
           }
         )
         [
-          "${mattpocock-skills}/skills/productivity/handoff"
-          "${mattpocock-skills}/skills/productivity/teach"
-          "${mattpocock-skills}/skills/productivity/writing-for-agents"
-          "${mattpocock-skills}/skills/productivity/grilling"
+          "${upstream}/skills/productivity/handoff"
+          "${upstream}/skills/productivity/teach"
+          "${upstream}/skills/productivity/writing-for-agents"
+          "${upstream}/skills/productivity/grilling"
         ]
     )
   );
 in
-skills
+# `recurseForDerivations` 让 ci.nix 真的去构建/缓存这些 skill
+# （对照 pkgs/piExtensions）。
+skills // { recurseForDerivations = true; }
