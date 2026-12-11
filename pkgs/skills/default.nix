@@ -1,4 +1,4 @@
-{ pkgs, mattpocock-skills }:
+{ pkgs, mattpocock-skills, ui-ux-pro-max-skill }:
 let
 
   lib = pkgs.lib;
@@ -39,6 +39,17 @@ let
     tmux = callPackage ./tmux { };
     music-assistant-cli = pycall ./music-assistant-cli { };
     context7-cli = pycall ./context7-cli { };
+    # ui-ux-pro-max 是「数据 + 一个 python 检索脚本」的 skill，没有自己的 CLI
+    # 可执行文件，所以不走 `scripts = <cli-pkg>` 那条路（那会用软链把整个
+    # scripts/ 换成 bin/，把 search.py 弄丢）。上游 `.claude/skills/ui-ux-pro-max`
+    # 本身就是标准 skill 目录（SKILL.md + data/ + scripts/ + references/），pin 已经
+    # 把它原样装到 `$out/ui-ux-pro-max`，这里整目录交给 mkSkill 即可：
+    # 不改 shebang、不加 wrapper，`python scripts/search.py` 用系统 PATH 上的
+    # python（SKILL.md 自带 python3 / py -3 fallback）。
+    ui-ux-pro-max = mkSkill {
+      name = "ui-ux-pro-max";
+      src = "${ui-ux-pro-max-skill}/ui-ux-pro-max";
+    };
   }
   # 从上游 pin 的源码树里切出各个 skill 子目录；那个 pin 由 nix-update 维护
   # （pkgs/mattpocock-skills）。

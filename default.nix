@@ -7,13 +7,15 @@ let
 
   # 上游 pin 单独成一个包，好让 nix-update 能更新它（见该文件开头）。
   mattpocock-skills = pkgs.callPackage ./pkgs/mattpocock-skills { };
+  ui-ux-pro-max-skill = pkgs.callPackage ./pkgs/ui-ux-pro-max-skill { };
 in
 {
   updater = pkgs.callPackage ./pkgs/updater { };
   nivv = pkgs.callPackage ./pkgs/nivv { };
 
   inherit mattpocock-skills;
-  skills = import ./pkgs/skills { inherit pkgs mattpocock-skills; };
+  inherit ui-ux-pro-max-skill;
+  skills = import ./pkgs/skills { inherit pkgs mattpocock-skills ui-ux-pro-max-skill; };
   piExtensions = import ./pkgs/piExtensions { inherit pkgs; };
 
   # HA 本体就是 nixpkgs 的，不改；这里 export 只是为了让 nixos-config 能拿
