@@ -1,51 +1,52 @@
 {
   "packages": {
-    "pi-web-access": {
-      "name": "pi-web-access",
-      "version": "0.48.0",
-      "tarball": "https://registry.npmjs.org/pi-web-access/-/pi-web-access-0.48.0.tgz",
-      "hash": "sha512-9+B5e2kLtN0qYs2LZ6D8yOI9TbjQTnf4AKON/Qy2nseE//fH71u60Icul6Ua7Pp7R5Ro1oPJpiDqdUut730UOg==",
+    "juicesharp-rpiv-web-tools": {
+      "name": "@juicesharp/rpiv-web-tools",
+      "version": "2.16.0",
+      "tarball": "https://registry.npmjs.org/@juicesharp/rpiv-web-tools/-/rpiv-web-tools-2.16.0.tgz",
+      "hash": "sha512-bJJ3toI8Umr1W//IvDG4A/cUXEuYdvbpySakb1Rl/VFfnXHG/S4dZoGACEuuDGEA/nrN+c7F0TAn/9DqWQ/oQA==",
       "tier": "B",
       "piManifest": {
-        "video": "https://github.com/nicobailon/pi-web-access/raw/refs/heads/main/pi-web-fetch-demo.mp4",
+        "image": "https://raw.githubusercontent.com/juicesharp/rpiv-mono/main/packages/rpiv-web-tools/docs/cover.png",
         "extensions": [
-          "./dist"
+          "./index.ts"
         ]
       },
       "dependencies": {
-        "unpdf": "^1.6.2",
-        "undici": "^8.11.2",
-        "p-limit": "^6.1.0",
-        "defuddle": "0.19.3",
-        "linkedom": "^0.16.0",
-        "turndown": "^7.2.0",
-        "promise.try": "^2.0.1",
-        "@mozilla/readability": "^0.6.0",
-        "@modelcontextprotocol/sdk": "1.32.1"
+        "@juicesharp/rpiv-config": "^2.16.0"
       },
       "peerDependencies": {
         "typebox": "*",
-        "@earendil-works/pi-ai": "*",
         "@earendil-works/pi-tui": "*",
         "@earendil-works/pi-coding-agent": "*"
       },
       "keywords": [
         "pi-package",
-        "pi",
-        "pi-coding-agent",
-        "extension",
+        "pi-extension",
+        "rpiv",
         "web-search",
-        "tinyfish",
-        "search1api",
-        "searchinfinity",
-        "querit",
-        "tabstack",
-        "degoog",
-        "perplexity",
+        "web-fetch",
+        "search",
         "fetch",
-        "scraping"
+        "scrape",
+        "web-scraping",
+        "ai",
+        "llm",
+        "agent",
+        "local",
+        "self-hosted",
+        "brave",
+        "tavily",
+        "serper",
+        "exa",
+        "youcom",
+        "jina",
+        "firecrawl",
+        "perplexity",
+        "searxng",
+        "ollama"
       ],
-      "description": "Web search, URL fetching, GitHub repo cloning, PDF extraction, YouTube video understanding, and local video analysis for Pi coding agent. Supports OpenAI, Brave, Parallel, TinyFish, Search1API, Searchinfinity, Querit, Tavily, Firecrawl, Crawl4AI, Jina, SE"
+      "description": "Pi extension. Web search and fetch for the model with pluggable providers (Brave, Tavily, Serper, Exa, You.com, Jina, Firecrawl, Perplexity, SearXNG, Ollama)."
     }
   }
 }
