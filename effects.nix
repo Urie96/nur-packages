@@ -5,9 +5,8 @@
 # 默认分支的最新 commit，所以这里的改动要先合进 main 才生效；PR 里改它不会
 # 给自己加任务。
 #
-# 三个任务：
+# 两个任务：
 #   package-update  每 5 小时跑一次 pkgs/updater，有上游更新的包各开一个 PR
-#   sources-update  每天跑一次 nivv，sources/sources.json 有变化就开一个 PR
 #   daily-merge     每天晚上把 main 合回 daily，再开 daily → main 的 PR 并 arm auto-merge
 #
 # GitHub 侧前提：
@@ -87,89 +86,7 @@ in
     };
   };
 
-  # ── 任务 2：每天检查 sources（sources/config.toml + sources/sources.json）──
-  # 用 pkgs/nivv 而不是 niv：niv 只会跟 branch HEAD（`tag` 字段被它忽略），
-  # nivv 多了 `github_tag`（按版本号排的最新 tag）、`github_release`、npm/pypi/
-  # docker，正好是这里需要的。声明在 sources/config.toml，解析结果写回
-  # sources/sources.json，sources/sources.nix 照旧负责 fetch。
-  onSchedule.sources-update = {
-    # 每天 03:00（UTC）。不写 minute，由 nixbot 按任务名算一个固定分钟，
-    # 和 package-update 一样避免整点撞车。
-    when.hour = [ 3 ];
-    outputs.effects.update = mkEffect {
-      name = "sources-update";
-      # 和 package-update 用不同的锁：两者都往 origin 推分支，但分支不同，
-      # 没必要互相排队。
-      lock = "sources-update";
-      checkout = true;
-      # nivv 的 wrapper 已经把 git 和 nix（nix-prefetch-url / nix-build）放进
-      # PATH；gh 用来开 PR。docker 类型的源还需要 skopeo + nix-prefetch-docker。
-      inputs = [
-        pkgs.nivv
-        pkgs.gh
-      ];
-      secretsMap.token = {
-        type = "GitToken";
-      };
-      effectScript = ''
-        set -euo pipefail
-        export GH_TOKEN="$(readSecretString token .token)"
-        # nivv 查 GitHub API 时认的是 GITHUB_TOKEN / GITHUB_API_TOKEN（rate limit
-        # 和私有仓库都要它），不复用 gh 的 GH_TOKEN。
-        export GITHUB_TOKEN="$GH_TOKEN"
-        # 和 package-update 一样：effect 沙箱没有系统 nix.conf，nixv 带 --flake
-        # 时会调 `nix build`，属于 nix-command/flakes 实验特性。
-        export NIX_CONFIG="experimental-features = nix-command flakes"
-        cd "$NIXBOT_EFFECT_CHECKOUT"
-
-        # checkout 是 detached HEAD，没有 committer 身份
-        git config user.name nixbot
-        git config user.email nixbot@localhost
-
-        repo=${ownerRepo}
-        base=main
-        branch=update/sources
-
-        # nivv 从当前目录自己找配置（先 ./sources.toml，再 ./sources/config.toml），
-        # 并把 sources.json 写在同一目录，所以在仓库根直接跑就行，不用 cd。
-        # 不带参数 = 按 config.toml 同步所有源（不在 config 里的条目会被删掉），
-        # 只改动 sources/sources.json。
-        #
-        # --flake：本仓库的包在 default.nix / flake 顶层，不在 pkgs.* 下面，
-        # 所以 build_attr 得走 `nix build .#<attr>` 而不是 `nix-build -A pkgs.<attr>`。
-        # 现在没有条目用 build_attr，带上它纯粹是为以后加的时候不用再改这里。
-        nivv --flake
-
-        if git diff --quiet -- sources/sources.json; then
-          echo "nivv: 所有源都是最新的，跳过"
-          exit 0
-        fi
-
-        # 已经有开着的 PR 就等它：force push 会打掉 GitHub 的 auto-merge，
-        # 而且重复触发时没必要再改一遍同一个 rev。
-        if [ "$(gh pr list --repo "$repo" --base "$base" --head "$branch" \
-          --state open --json number --jq length)" -gt 0 ]; then
-          echo "nivv: $branch 上已有开着的 PR，跳过"
-          exit 0
-        fi
-
-        # 上一轮的分支可能是 PR 被合/关之后留下的，从当前的 main 重新建。
-        git checkout --quiet -B "$branch"
-        git add sources/sources.json
-        git commit -m "chore(sources): update sources/sources.json"
-        git push --quiet --force origin "$branch"
-
-        gh pr create --repo "$repo" --base "$base" --head "$branch" \
-          --title "chore(sources): update sources/sources.json ($(date -u +%F))" \
-          --body "$(printf '%s\n\n```diff\n%s\n```\n' \
-            '由 nixbot 的 nivv 定时任务创建，检查通过后自动合并。' \
-            "$(git show --format= --patch HEAD -- sources/sources.json)")"
-        gh pr merge --repo "$repo" "$branch" --auto --merge
-      '';
-    };
-  };
-
-  # ── 任务 3：每天晚上 daily → main ───────────────────────────────────────
+  # ── 任务 2：每天晚上 daily → main ───────────────────────────────────────
   onSchedule.daily-merge = {
     when.hour = [ 20 ];
     outputs.effects.pr = mkEffect {
