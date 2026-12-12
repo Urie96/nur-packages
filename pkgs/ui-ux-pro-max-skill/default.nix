@@ -23,13 +23,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "ui-ux-pro-max-skill";
-  version = "2.15.0-unstable-2026-12-10";
+  version = "2.15.0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "nextlevelbuilder";
     repo = "ui-ux-pro-max-skill";
-    rev = "95b29e8302d486bb41278b3e0d3602637d7e059a";
-    hash = "sha256-wD5CBTarMirsXqy2FYuSydXGtgoWDvI6MxWV56ucqeM=";
+    rev = "24355cfcc5296872bd9ebda9fe523f8b92230075";
+    hash = "sha256-sQxVhAWd4x3KkPmuNAJgwKJY/c+STCRIxN3BoSLQ9jw=";
   };
 
   # 上游整棵树 32MB（多语言 README、gallery、cli、preview、projects），这里只
