@@ -34,8 +34,11 @@ let
       # pkgs/skills/skill-creator/harness-note.md）。用 append 而不是 patch，
       # 上游改 SKILL.md 时不会冲突。
       appendSkillMd ? null,
+      # 装到产物上的 meta（ci.nix 靠它判断 broken/unfree/platform）。默认空，
+      # 只给需要说明来源/许可的 skill 传。
+      meta ? { },
     }:
-    pkgs.runCommand "skill-${name}" { } ''
+    pkgs.runCommand "skill-${name}" { inherit meta; } ''
       mkdir -p $out/skills
       cp -r ${src} $out/skills/${name}
       # The store copy is read-only, but the directory has to stay writable
@@ -76,6 +79,9 @@ let
       src = "${ui-ux-pro-max-skill}/ui-ux-pro-max";
     };
     skill-creator = callPackage ./skill-creator { inherit anthropic-skills; };
+    # lark-cli 是「一个 CLI + 几十个平级子 skill」的形态，产物不是单个 skill
+    # 目录，而是外层路由 skill + references/subskills/ 的二级结构，见该文件开头。
+    lark-cli = callPackage ./lark-cli { };
   }
   # 从上游 pin 的源码树里切出各个 skill 子目录；那个 pin 由 nix-update 维护
   # （pkgs/mattpocock-skills）。
