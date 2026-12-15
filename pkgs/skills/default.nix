@@ -1,4 +1,9 @@
-{ pkgs, mattpocock-skills, ui-ux-pro-max-skill }:
+{
+  pkgs,
+  mattpocock-skills,
+  ui-ux-pro-max-skill,
+  anthropic-skills,
+}:
 let
 
   lib = pkgs.lib;
@@ -19,6 +24,16 @@ let
       # package whose `bin/` becomes the skill's `scripts/`, if the skill is
       # backed by a CLI
       scripts ? null,
+      # 额外软链进 skill 根目录的东西：`{ 相对路径 = store 路径; }`。用于
+      # skill 的脚本要 `import <module>`、但跑脚本的是 PATH 上那个 python
+      # （不是 nix 提供的解释器）的情况 —— 把依赖链到 skill 根目录，`python -m
+      # scripts.<x>` 时 sys.path[0] 就是根目录，于是谁跑都能 import 到。
+      extraPaths ? { },
+      # 追加到 skill 的 SKILL.md 末尾的文件。给「上游写死了某个特定
+      # harness」的 skill 补一段与 harness 无关的能力适配说明（示例：
+      # pkgs/skills/skill-creator/harness-note.md）。用 append 而不是 patch，
+      # 上游改 SKILL.md 时不会冲突。
+      appendSkillMd ? null,
     }:
     pkgs.runCommand "skill-${name}" { } ''
       mkdir -p $out/skills
@@ -28,6 +43,16 @@ let
       chmod -R u+w $out/skills/${name}
       ${lib.optionalString (scripts != null) ''
         ln -s ${scripts}/bin $out/skills/${name}/scripts
+      ''}
+      ${lib.concatStrings (
+        lib.mapAttrsToList (path: target: ''
+          mkdir -p $(dirname $out/skills/${name}/${path})
+          ln -s ${target} $out/skills/${name}/${path}
+        '') extraPaths
+      )}
+      ${lib.optionalString (appendSkillMd != null) ''
+        printf '\n' >> $out/skills/${name}/SKILL.md
+        cat ${appendSkillMd} >> $out/skills/${name}/SKILL.md
       ''}
     '';
 
@@ -50,6 +75,7 @@ let
       name = "ui-ux-pro-max";
       src = "${ui-ux-pro-max-skill}/ui-ux-pro-max";
     };
+    skill-creator = callPackage ./skill-creator { inherit anthropic-skills; };
   }
   # 从上游 pin 的源码树里切出各个 skill 子目录；那个 pin 由 nix-update 维护
   # （pkgs/mattpocock-skills）。
