@@ -24,7 +24,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "anthropic-skills";
-  version = "unstable-2026-12-04";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "anthropics";
