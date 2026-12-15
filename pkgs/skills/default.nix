@@ -83,9 +83,10 @@ let
     #                                              scripts/）
     #
     # 两处都链是因为没法预知 agent 选哪种调用方式；软链不复制文件，payload 还是
-    # 272K，pyyaml 只进这个 skill 的闭包。上游 pyyaml 是纯 Python（libyaml 的
-    # `_yaml` 扩展只是可选加速，`import yaml` 里有 try/except 保护），所以随便
-    # 哪个 3.x python 都能用，.pyc 版本不匹配也只是降级成源码加载。
+    # 272K。链接的是下面那个只含 `yaml/` 包目录的小推导，不是 pyyaml 本身：
+    # pyyaml 的运行时闭包会把 python3（213MB）拖进来，而这里的 .py 文件本来就
+    # 不依赖解释器。上游 pyyaml 是纯 Python（libyaml 的 `_yaml` 扩展只是可选
+    # 加速，`import yaml` 里有 try/except 保护），所以随便哪个 3.x python 都能用。
     #
     # 剩下两个运行时前提改不了，只在这里记一笔：
     # - SKILL.md 里按 `python -m scripts.<x>` 调用（脚本之间是 `from scripts.utils
@@ -99,15 +100,26 @@ let
     #   .skill 包里不会多出 pyyaml。
     skill-creator =
       let
-        pyyaml = pkgs.python3.pkgs.pyyaml;
-        yamlPackage = "${pyyaml}/${pkgs.python3.sitePackages}/yaml";
+        # 只拷 pyyaml 的 `yaml/` 包目录：直接引用 python3Packages.pyyaml 会把
+        # python3 解释器拉进这个 skill 的闭包。再把 __pycache__ 和 libyaml 的
+        # C 扩展（`_yaml.*.so`）剔掉：.pyc 是给 python3.14 编的，.so 会把
+        # glibc + libyaml（共 37MB）拖进来，而这两样都只是加速，删了还是纯 Python
+        # 实现（`yaml/__init__.py` 里 `from .cyaml import *` 包在 try/except 里）。
+        # 输出里不带任何 store 路径，所以没有运行时依赖。
+        pyyamlLib = pkgs.runCommand "skill-creator-pyyaml" { } ''
+          mkdir -p $out
+          cp -r ${pkgs.python3.pkgs.pyyaml}/${pkgs.python3.sitePackages}/yaml $out/yaml
+          chmod -R u+w $out/yaml
+          find $out/yaml -name __pycache__ -type d -exec rm -rf {} +
+          find $out/yaml -name '*.so' -delete
+        '';
       in
       mkSkill {
         name = "skill-creator";
         src = "${anthropic-skills}/skills/skill-creator";
         extraPaths = {
-          yaml = yamlPackage;
-          "scripts/yaml" = yamlPackage;
+          yaml = "${pyyamlLib}/yaml";
+          "scripts/yaml" = "${pyyamlLib}/yaml";
         };
       };
   }
