@@ -3,6 +3,11 @@
   mattpocock-skills,
   ui-ux-pro-max-skill,
   anthropic-skills,
+  # pkgs/ffmpeg-skill 那个 pin（名字带 -src 是为了不和下面 skills.ffmpeg-skill
+  # 这个 attr 撞车）。
+  ffmpeg-skill-src,
+  # pkgs/diagram-design 那个 pin（同样带 -src 避免和 skills.diagram-design 撞名）。
+  diagram-design-src,
 }:
 let
 
@@ -79,6 +84,12 @@ let
       src = "${ui-ux-pro-max-skill}/ui-ux-pro-max";
     };
     skill-creator = callPackage ./skill-creator { inherit anthropic-skills; };
+    # ffmpeg-skill：pin 里已经是「SKILL.md + scripts/ + references/ + templates/
+    # + mcp/ + docs/contract.md」的完整 skill 目录，整份交给 mkSkill，不做改写。
+    ffmpeg-skill = callPackage ./ffmpeg-skill { inherit ffmpeg-skill-src; };
+    # diagram-design：pin 里已经是「SKILL.md + references/ + scripts/ +
+    # assets/」的完整 skill 目录，整份交给 mkSkill，不做改写。
+    diagram-design = callPackage ./diagram-design { inherit diagram-design-src; };
     # lark-cli 是「一个 CLI + 几十个平级子 skill」的形态，产物不是单个 skill
     # 目录，而是外层路由 skill + references/subskills/ 的二级结构，见该文件开头。
     lark-cli = callPackage ./lark-cli { };
