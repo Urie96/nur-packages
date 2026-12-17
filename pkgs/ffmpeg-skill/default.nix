@@ -35,13 +35,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "ffmpeg-skill";
-  version = "4.40.16";
+  version = "4.40.18";
 
   src = fetchFromGitHub {
     owner = "kajisho5";
     repo = "ffmpeg-skill";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XfzeN8bKTpntlvilRG5QRV8SLq85MaWk5TfJjC8w5YE=";
+    hash = "sha256-m/VM1FkwR7llDNkFtqn22l/KqdyGMlmRaIOoZ5VJG98=";
   };
 
   # 纯文件 payload：没有 configure/build 步骤。
