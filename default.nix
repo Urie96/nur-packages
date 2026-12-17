@@ -9,6 +9,9 @@ let
   mattpocock-skills = pkgs.callPackage ./pkgs/mattpocock-skills { };
   ui-ux-pro-max-skill = pkgs.callPackage ./pkgs/ui-ux-pro-max-skill { };
   anthropic-skills = pkgs.callPackage ./pkgs/anthropic-skills { };
+  # ffmpeg-skill 的 skill payload pin；skill 本体在 pkgs/skills/ffmpeg-skill，
+  # 见该文件开头为什么 attr 名必须叫 ffmpeg-skill（updater 按目录名找 attr）。
+  ffmpeg-skill = pkgs.callPackage ./pkgs/ffmpeg-skill { };
 in
 {
   updater = pkgs.callPackage ./pkgs/updater { };
@@ -17,6 +20,10 @@ in
   inherit mattpocock-skills;
   inherit ui-ux-pro-max-skill;
   inherit anthropic-skills;
+  # 这个 attr 名必须是 `ffmpeg-skill`：updater 按 pkgs/ 下的目录名找
+  # `packages.<system>.<name>`（pkgs/updater/package.py），nix-update 也只认
+  # 这两个名字对得上。skill 本体在 skills.ffmpeg-skill，不在 packages 里。
+  inherit ffmpeg-skill;
   skills = import ./pkgs/skills {
     inherit
       pkgs
@@ -24,6 +31,9 @@ in
       ui-ux-pro-max-skill
       anthropic-skills
       ;
+    # 传进去叫 ffmpeg-skill-src，免得和下面 `skills.ffmpeg-skill` 这个 skill 名字
+    # 在同一个 attrset 里撞车。
+    ffmpeg-skill-src = ffmpeg-skill;
   };
   piExtensions = import ./pkgs/piExtensions { inherit pkgs; };
 
