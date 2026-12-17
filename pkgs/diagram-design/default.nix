@@ -32,7 +32,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "diagram-design";
-  version = "unstable-2026-12-16";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "cathrynlavery";
