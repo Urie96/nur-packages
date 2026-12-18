@@ -60,6 +60,7 @@ in
   clipreview-nvim = pkgs.callPackage ./pkgs/clipreview-nvim { };
   courier-nvim = pkgs.callPackage ./pkgs/courier-nvim { };
   herdr-reviewr = pkgs.callPackage ./pkgs/herdr-reviewr { };
+  hindsight-coding-agents = pkgs.callPackage ./pkgs/hindsight-coding-agents { };
   herdr-plugin-sesh = pkgs.callPackage ./pkgs/herdr-plugin-sesh { };
   keywrap = pkgs.callPackage ./pkgs/keywrap { };
   lazydeck = pkgs.callPackage ./pkgs/lazydeck { };
