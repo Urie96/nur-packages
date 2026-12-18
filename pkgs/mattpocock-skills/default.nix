@@ -23,13 +23,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mattpocock-skills";
-  version = "1.3.2-unstable-2026-12-17";
+  version = "1.3.2-unstable-2026-12-18";
 
   src = fetchFromGitHub {
     owner = "mattpocock";
     repo = "skills";
-    rev = "61703f8f71d668e40369940cc95e0d758d02e67b";
-    hash = "sha256-DyMKTrOgl2y2Zzw8jMeSJmXpaeDROrUUjrPlN+H3fsM=";
+    rev = "349eb107553f051004ac8fb48323ba4e0e804193";
+    hash = "sha256-AdSZJFKVA7LC1TxjZKWIi0aZ9W40ix2ASPqNGZmC5XM=";
   };
 
   # 输出就是解包后的源码树，pkgs/skills 用 `${mattpocock-skills}/skills/...`
