@@ -30,8 +30,8 @@ buildGoModule (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "yt-dlp-web-ui";
-    rev = "1495c3f4c055b691a486f1a892958b52040724d9";
-    hash = "sha256-ekNkq4nswviORtoOGe1OveInUQ/8KR0gldbtxkhE5BU=";
+    rev = "12de3cfe5c89c14a81ac5d857341261ee9803f56";
+    hash = "sha256-ML2vD+Mj3Vp4ciN3kAv4iV3nrLcufBvhnTztyjjkSAY=";
   };
 
   # Go module 在 server/ 子目录，入口是 server/cmd/yt-dlp-webui
