@@ -11,14 +11,14 @@ let
 in
 python.pkgs.buildPythonApplication rec {
   pname = "ownfoil";
-  version = "2.5.0";
+  version = "2.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "a1ex4";
     repo = "ownfoil";
     tag = version;
-    hash = "sha256-PaL7X4wpOPBHS4+OuYi72Z7UKBTcw6ypeSIUgD8/J/k=";
+    hash = "sha256-mWkx5AxaeybOf9KbOoWapA1EJI3MrAN9Fub7Y5imXao=";
   };
 
   build-system = [ python.pkgs.hatchling ];
