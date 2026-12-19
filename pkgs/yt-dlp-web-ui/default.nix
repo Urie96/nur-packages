@@ -25,13 +25,13 @@
 buildGoModule (finalAttrs: {
   pname = "yt-dlp-web-ui";
   # 上游没有 tag，nix-update --version=branch 会把版本写成 0-unstable-<日期>
-  version = "0-unstable-2026-12-11";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "yt-dlp-web-ui";
-    rev = "b65d72a5a08f26d179c8194a2b0582a833f7ca4f";
-    hash = "sha256-W26CPc+JWh39d3Ad9am7wJ6gNpYKOzKDXibplE4aYN8=";
+    rev = "660316a06a97b9c0e1f3377cc8c07369c7bf8be0";
+    hash = "sha256-D8oHrCrZ5ObzLsrhw7bO8etnmuAuajI0F3CIEe9aGgk=";
   };
 
   # Go module 在 server/ 子目录，入口是 server/cmd/yt-dlp-webui
