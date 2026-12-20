@@ -60,7 +60,6 @@ in
   clipreview-nvim = pkgs.callPackage ./pkgs/clipreview-nvim { };
   courier-nvim = pkgs.callPackage ./pkgs/courier-nvim { };
   herdr-reviewr = pkgs.callPackage ./pkgs/herdr-reviewr { };
-  herdr-plugin-sesh = pkgs.callPackage ./pkgs/herdr-plugin-sesh { };
   keywrap = pkgs.callPackage ./pkgs/keywrap { };
   lazydeck = pkgs.callPackage ./pkgs/lazydeck { };
   preview = pkgs.callPackage ./pkgs/preview { };
@@ -88,6 +87,7 @@ in
   obscura = pkgs.callPackage ./pkgs/obscura { };
 
   pi-server = pkgs.callPackage ./pkgs/pi-server { };
+  pi-durable-bot = pkgs.callPackage ./pkgs/pi-durable-bot { };
   xiaozhi-server-rs = pkgs.callPackage ./pkgs/xiaozhi-server-rs { };
   rime-cli = pkgs.callPackage ./pkgs/rime-cli { };
   skhd-zig = pkgs.callPackage ./pkgs/skhd-zig { };
