@@ -2,14 +2,39 @@
 """Update NeteaseCloudMusicApi from npm registry."""
 
 import json
+import re
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
+
+
+def latest_version() -> str:
+    url = "https://registry.npmjs.org/NeteaseCloudMusicApi/latest"
+    with urllib.request.urlopen(url, timeout=30) as response:  # noqa: S310
+        return json.load(response)["version"]
+
+
+def current_version(pkg_dir: Path) -> str | None:
+    nix_file = pkg_dir / "default.nix"
+    match = re.search(
+        r'^\s*version\s*=\s*"([^"]+)"\s*;', nix_file.read_text(), re.MULTILINE
+    )
+    return match.group(1) if match else None
 
 
 def main() -> None:
     pkg_dir = Path(__file__).parent
     flake_root = pkg_dir.parent.parent
+
+    # Bail out before running nix-update / npm / rebuilding npmDeps when the
+    # package is already at the version npm serves. Steps 2 and 3 are expensive
+    # (lockfile resolution + nix-build of npmDeps) and only depend on the src.
+    latest = latest_version()
+    current = current_version(pkg_dir)
+    if latest == current:
+        print(f"Already up to date ({current})")
+        return
 
     # Step 1: Update source (version + src hash) using nix-update
     print("Step 1: Updating source version and hash...")
@@ -57,7 +82,7 @@ def main() -> None:
 
     # Generate package-lock.json
     subprocess.run(
-        ["npm", "install", "--package-lock-only"],
+        ["npm", "install", "--package-lock-only", "--no-audit", "--no-fund"],
         cwd=pkg_dir,
         check=True,
     )

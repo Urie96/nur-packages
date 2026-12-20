@@ -18,5 +18,8 @@ buildNpmPackage rec {
   '';
   production = true;
 
-  meta.mainProgram = "NeteaseCloudMusicApi";
+  meta = {
+    mainProgram = "NeteaseCloudMusicApi";
+    platforms = [ "x86_64-linux" ];
+  };
 }

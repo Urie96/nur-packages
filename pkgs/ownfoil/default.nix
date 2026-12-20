@@ -73,6 +73,6 @@ python.pkgs.buildPythonApplication rec {
     changelog = "https://github.com/a1ex4/ownfoil/releases/tag/${version}";
     license = lib.licenses.agpl3Plus;
     mainProgram = "ownfoil-server";
-    platforms = lib.platforms.unix;
+    platforms = [ "x86_64-linux" ];
   };
 }
