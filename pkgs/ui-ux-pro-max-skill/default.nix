@@ -28,8 +28,8 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub {
     owner = "nextlevelbuilder";
     repo = "ui-ux-pro-max-skill";
-    rev = "c0bde09e2d215e6572682ee278f78f8676465a54";
-    hash = "sha256-7YpNlI156zpKIlwcFAbb4X52DGi8F9qRrem5EJt/ZW0=";
+    rev = "379cf5c88b5e7978040eb244b8e1ad684e4e63f6";
+    hash = "sha256-CRl4wsQdOVzzDrURL4GqJFNGvX6N6iPJlN8qGzZktN4=";
   };
 
   # 上游整棵树 32MB（多语言 README、gallery、cli、preview、projects），这里只
