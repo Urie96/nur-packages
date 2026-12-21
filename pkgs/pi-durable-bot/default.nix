@@ -12,8 +12,8 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Urie96";
     repo = "pi-durable-bot";
-    rev = "5d446ee5b5dfc852340fd6b532ba4265b7647024";
-    hash = "sha256-45OSLjnxyuZSTS7Z0o1dzod94Kx2NiBXEeNVGwhDiT8=";
+    rev = "43833cf99f014a10b74964426c838edc757b83d9";
+    hash = "sha256-vNygeqsaFl5l1LY0ynKzK3pUP6v9+ZdUxr+2J46JDm0=";
   };
 
   npmDepsHash = "sha256-sTvvIYh1jBPhkgDZpfSABpWp5H3ip3i8+QjttcMWaFU=";
